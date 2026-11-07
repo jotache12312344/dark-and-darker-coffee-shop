@@ -1,0 +1,103 @@
+/* =========================================================
+   ESTILOS DE LA TIENDA — Dark and Darker Coffee Shop
+   Paleta espresso y caramelo, tipografía serif para los títulos.
+   Para retocar el rubro, alcanza con cambiar estos colores.
+   ========================================================= */
+:root {
+  --principal: #1E1712;   /* barra superior y titulos (espresso) */
+  --acento:    #C08552;   /* botones principales y precios (caramelo tostado) */
+  --destacado: #A4683D;   /* contador del carrito */
+  --fondo:     #14100D;   /* fondo general (marron muy oscuro) */
+  --tarjeta:   #211A14;   /* tarjetas, carrito y modal */
+  --texto:     #EFE7DE;   /* texto principal (crema) */
+  --suave:     #A2937F;   /* texto secundario */
+  --borde:     #392E24;   /* bordes finos */
+  --error:     #E08573;
+  --ok:        #9CC48A;
+  --serif: Georgia, 'Times New Roman', serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, Arial, sans-serif; background: var(--fondo); color: var(--texto); }
+.oculto { display: none !important; }
+
+/* Barra superior */
+.barra { background: var(--principal); color: #fff; padding: 18px 24px; border-bottom: 1px solid var(--borde);
+         display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.identidad { display: flex; flex-direction: column; gap: 2px; }
+.marca { margin: 0; font-family: var(--serif); font-size: 24px; font-weight: normal; letter-spacing: 1px; }
+.bajada { margin: 0; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--suave); }
+.sesion { display: flex; align-items: center; gap: 10px; }
+#saludo { font-size: 14px; color: var(--suave); }
+
+/* Botones */
+.btn { border: none; border-radius: 4px; padding: 9px 16px; font-size: 12px; cursor: pointer;
+       text-transform: uppercase; letter-spacing: 1px; transition: opacity .15s, background .15s; }
+.btn:hover { opacity: .88; }
+.btn-principal { background: var(--acento); color: #1E1712; width: 100%; padding: 11px; font-weight: bold; }
+.btn-claro { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.18); }
+.btn-carrito { background: var(--tarjeta); color: var(--acento); border: 1px solid var(--borde); }
+.contador { background: var(--destacado); color: #fff; border-radius: 10px; padding: 1px 7px; font-size: 12px; margin-left: 4px; }
+.btn-cerrar { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--suave); line-height: 1; }
+.btn-cerrar:hover { color: var(--texto); }
+
+/* Mensajes */
+.mensaje { max-width: 1100px; margin: 14px auto 0; padding: 10px 14px; border-radius: 4px; font-size: 14px; }
+.mensaje.ok { background: rgba(156,196,138,.10); color: var(--ok); border: 1px solid rgba(156,196,138,.30); }
+.mensaje.error { background: rgba(224,133,115,.10); color: var(--error); border: 1px solid rgba(224,133,115,.30); }
+
+/* Catalogo */
+.contenido { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+.categorias { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.categorias button { border: 1px solid var(--borde); background: transparent; color: var(--suave); border-radius: 20px;
+                     padding: 6px 16px; cursor: pointer; font-size: 12px; text-transform: uppercase; letter-spacing: 1px;
+                     transition: all .15s; }
+.categorias button:hover { color: var(--texto); border-color: var(--acento); }
+.categorias button.activa { background: var(--acento); color: #1E1712; border-color: var(--acento); font-weight: bold; }
+.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.vacio { color: var(--suave); }
+.tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 6px; overflow: hidden;
+           display: flex; flex-direction: column; transition: transform .18s, border-color .18s; }
+.tarjeta:hover { transform: translateY(-3px); border-color: var(--destacado); }
+.tarjeta img { width: 100%; height: 170px; object-fit: cover; background: var(--borde); filter: saturate(.9); }
+.tarjeta .info { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.tarjeta h3 { margin: 0; font-family: var(--serif); font-size: 17px; font-weight: normal; }
+.tarjeta .categoria { font-size: 11px; color: var(--acento); text-transform: uppercase; letter-spacing: 1.5px; }
+.tarjeta .descripcion { font-size: 13px; color: var(--suave); margin: 0; flex: 1; }
+.tarjeta .precio { font-family: var(--serif); font-size: 19px; color: var(--acento); }
+.tarjeta .stock { font-size: 11px; color: var(--suave); text-transform: uppercase; letter-spacing: 1px; }
+.tarjeta button { margin-top: 6px; }
+.tarjeta button:disabled { background: var(--borde); color: var(--suave); cursor: not-allowed; }
+
+/* Carrito */
+.carrito { position: fixed; top: 0; right: 0; width: 340px; max-width: 100%; height: 100%; background: var(--tarjeta);
+           border-left: 1px solid var(--borde); box-shadow: -8px 0 30px rgba(0,0,0,.45);
+           display: flex; flex-direction: column; z-index: 10; }
+.carrito-cabecera { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; border-bottom: 1px solid var(--borde); }
+.carrito-cabecera h2 { margin: 0; font-family: var(--serif); font-size: 19px; font-weight: normal; color: var(--acento); }
+.carrito-lista { list-style: none; margin: 0; padding: 0 18px; overflow-y: auto; flex: 1; }
+.carrito-lista li { display: flex; justify-content: space-between; align-items: center; gap: 8px;
+                    padding: 12px 0; border-bottom: 1px solid var(--borde); font-size: 14px; }
+.carrito-lista .cantidad button { border: 1px solid var(--borde); background: var(--fondo); color: var(--texto);
+                                  border-radius: 4px; width: 26px; height: 26px; cursor: pointer; }
+.carrito-lista .cantidad button:hover { border-color: var(--acento); color: var(--acento); }
+.carrito-pie { padding: 16px 18px; border-top: 1px solid var(--borde); }
+.carrito-pie p { margin: 0 0 10px; }
+.carrito-pie strong { font-family: var(--serif); color: var(--acento); }
+
+/* Modal de login y registro */
+.modal { position: fixed; inset: 0; background: rgba(10,7,5,.65); display: flex; align-items: center; justify-content: center; z-index: 20; }
+.modal-caja { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 8px; padding: 26px;
+              width: 340px; max-width: 92%; position: relative; }
+.modal-caja .btn-cerrar { position: absolute; top: 10px; right: 14px; }
+.modal-caja h2 { margin: 0 0 16px; font-family: var(--serif); font-weight: normal; color: var(--acento); }
+.modal-caja input { width: 100%; padding: 10px 11px; margin-bottom: 10px; border: 1px solid var(--borde);
+                    border-radius: 4px; font-size: 14px; background: var(--fondo); color: var(--texto); }
+.modal-caja input::placeholder { color: var(--suave); }
+.modal-caja input:focus { outline: none; border-color: var(--acento); }
+.cambiar { font-size: 13px; color: var(--suave); text-align: center; margin: 12px 0 0; }
+.cambiar a { color: var(--acento); text-decoration: none; }
+.cambiar a:hover { text-decoration: underline; }
+
+/* Foco visible para teclado */
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
